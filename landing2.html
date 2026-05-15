@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>LumiCase – Nhận Ưu Đãi 30%</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink:        #FF6B9D;
+  --pink-soft:   #FFB7C5;
+  --pink-light:  #FFF5F7;
+  --pink-pale:   #FFFBFC;
+  --pink-dark:   #E94D7E;
+  --text:        #2D1B1F;
+  --text-mid:    #6B4A4F;
+  --text-light:  #9B7C81;
+  --white:       #FFFFFF;
+  --border:      #FFD6E0;
+  --shadow:      0 8px 32px rgba(255,107,157,0.12);
+  --shadow-lg:   0 16px 56px rgba(255,107,157,0.2);
+  --radius:      20px;
+  --radius-sm:   12px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--pink-pale);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+  position:relative;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,183,197,0.3) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(255,183,197,0.25) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(255,245,247,0.5) 0%, transparent 60%);
+  pointer-events:none;
+  z-index:0;
+  animation:gradientMove 20s ease infinite;
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  background-image:
+    radial-gradient(circle, rgba(255,107,157,0.15) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255,107,157,0.1) 1px, transparent 1px);
+  background-size: 50px 50px, 80px 80px;
+  background-position: 0 0, 40px 40px;
+  animation:particleFloat 60s linear infinite;
+  pointer-events:none;
+  z-index:0;
+  opacity:0.4;
+}
+
+@keyframes gradientMove{
+  0%,100%{transform:scale(1) rotate(0deg);}
+  50%{transform:scale(1.1) rotate(180deg);}
+}
+@keyframes particleFloat{
+  from{background-position:0 0, 40px 40px;}
+  to{background-position:1000px 1000px, 1040px 1040px;}
+}
+
+.float-decor{
+  position:fixed;
+  font-size:2rem;
+  opacity:0.15;
+  pointer-events:none;
+  z-index:0;
+}
+.float-1{top:15%;left:8%;animation:float 8s ease-in-out infinite;}
+.float-2{top:35%;right:10%;animation:float 6s ease-in-out infinite 1s;}
+.float-3{bottom:25%;left:12%;animation:float 7s ease-in-out infinite 2s;}
+.float-4{bottom:15%;right:8%;animation:float 9s ease-in-out infinite 0.5s;}
+
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 32px;
+  position:relative;
+  z-index:1;
+}
+
+/* COUNTDOWN */
+.countdown-banner{
+  background:linear-gradient(135deg,var(--pink) 0%,var(--pink-dark) 100%);
+  border-radius:var(--radius);
+  padding:24px 32px;
+  text-align:center;
+  color:white;
+  margin-bottom:48px;
+  animation:fadeUp 0.5s ease,pulse 2s ease-in-out infinite;
+  box-shadow:var(--shadow-lg);
+  position:relative;
+  overflow:hidden;
+}
+.countdown-banner::before{
+  content:'';
+  position:absolute;
+  top:-50%;
+  left:-50%;
+  width:200%;
+  height:200%;
+  background:linear-gradient(45deg,transparent,rgba(255,255,255,0.1),transparent);
+  animation:shine 3s ease-in-out infinite;
+}
+@keyframes shine{
+  0%{transform:translateX(-100%) translateY(-100%) rotate(45deg);}
+  100%{transform:translateX(100%) translateY(100%) rotate(45deg);}
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.02);}
+}
+.countdown-label{
+  font-size:0.9rem;
+  font-weight:500;
+  margin-bottom:12px;
+  opacity:0.95;
+  letter-spacing:0.5px;
+}
+.countdown-timer{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:16px;
+}
+.countdown-item{
+  background:rgba(255,255,255,0.2);
+  backdrop-filter:blur(10px);
+  border-radius:12px;
+  padding:12px 20px;
+  min-width:80px;
+}
+.countdown-num{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;
+  font-weight:700;
+  line-height:1;
+  margin-bottom:4px;
+}
+.countdown-unit{
+  font-size:0.75rem;
+  opacity:0.9;
+  font-weight:500;
+}
+.countdown-sep{
+  font-size:1.5rem;
+  font-weight:700;
+  opacity:0.8;
+  animation:blink 1s ease-in-out infinite;
+}
+@keyframes blink{
+  0%,100%{opacity:0.8;}
+  50%{opacity:0.3;}
+}
+
+/* NAV */
+nav{
+  padding:24px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:relative;
+  z-index:10;
+}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;
+  font-weight:700;
+  color:var(--pink);
+  letter-spacing:1px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.logo::before{
+  content:'🌸';
+  font-size:1.5rem;
+}
+.nav-cta{
+  background:transparent;
+  border:1.5px solid var(--pink);
+  color:var(--pink);
+  padding:10px 24px;
+  border-radius:999px;
+  font-size:0.85rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:all 0.3s;
+}
+.nav-cta:hover{
+  background:var(--pink);
+  color:white;
+  transform:translateY(-2px);
+  box-shadow:var(--shadow);
+}
+
+/* HERO */
+.hero{
+  padding:80px 0 100px;
+  text-align:center;
+  position:relative;
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--pink-light);
+  border:1.5px solid var(--border);
+  border-radius:999px;
+  padding:8px 20px;
+  font-size:0.8rem;
+  font-weight:600;
+  color:var(--pink);
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin-bottom:32px;
+  animation:fadeUp 0.6s ease;
+}
+.eyebrow::before{
+  content:'✦';
+  font-size:1rem;
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.8rem,6vw,5rem);
+  font-weight:700;
+  line-height:1.15;
+  color:var(--text);
+  margin-bottom:24px;
+  animation:fadeUp 0.7s 0.1s ease both;
+}
+h1 .highlight{
+  color:var(--pink);
+  font-style:italic;
+  position:relative;
+  display:inline-block;
+}
+h1 .highlight::after{
+  content:'';
+  position:absolute;
+  bottom:8px;
+  left:0;
+  right:0;
+  height:12px;
+  background:rgba(255,183,197,0.4);
+  z-index:-1;
+  border-radius:4px;
+}
+
+.subtitle{
+  font-size:1.15rem;
+  line-height:1.7;
+  color:var(--text-mid);
+  max-width:600px;
+  margin:0 auto 48px;
+  animation:fadeUp 0.7s 0.2s ease both;
+}
+
+/* FORM - SPLIT LAYOUT */
+.form-wrapper{
+  max-width:1000px;
+  margin:0 auto;
+  animation:fadeUp 0.8s 0.3s ease both;
+}
+.form-card-new{
+  background:white;
+  border:2px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:var(--shadow-lg);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:600px;
+  position:relative;
+  transition:all 0.4s;
+}
+.form-card-new:hover{
+  box-shadow:0 20px 60px rgba(255,107,157,0.25);
+}
+
+/* Left side */
+.form-left{
+  padding:56px 48px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:white;
+}
+.form-header{
+  margin-bottom:32px;
+}
+.form-badge{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--pink-light),var(--pink-soft));
+  color:var(--pink-dark);
+  padding:8px 16px;
+  border-radius:999px;
+  font-size:0.75rem;
+  font-weight:600;
+  letter-spacing:0.5px;
+  margin-bottom:20px;
+}
+.form-title{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;
+  font-weight:700;
+  color:var(--text);
+  margin-bottom:12px;
+  line-height:1.2;
+}
+.gradient-text{
+  background:linear-gradient(135deg,var(--pink),var(--pink-dark));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  font-style:italic;
+}
+.form-subtitle{
+  font-size:0.9rem;
+  color:var(--text-light);
+}
+
+.form-group{
+  margin-bottom:18px;
+}
+.input-wrapper{
+  position:relative;
+  display:flex;
+  align-items:center;
+  transition:transform 0.2s;
+}
+.input-icon{
+  position:absolute;
+  left:20px;
+  font-size:1.2rem;
+  pointer-events:none;
+  transition:all 0.3s;
+  z-index:1;
+}
+.form-input{
+  width:100%;
+  padding:16px 20px 16px 55px;
+  border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  font-size:0.95rem;
+  font-family:'DM Sans',sans-serif;
+  color:var(--text);
+  transition:all 0.4s cubic-bezier(0.4,0,0.2,1);
+  background:var(--pink-pale);
+}
+.form-input:focus{
+  outline:none;
+  border-color:var(--pink);
+  background:white;
+  box-shadow:0 0 0 4px rgba(255,107,157,0.1);
+}
+.input-wrapper:focus-within .input-icon{
+  transform:scale(1.2);
+}
+
+.form-checkbox{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:20px 0;
+}
+.form-checkbox input{
+  width:18px;
+  height:18px;
+  accent-color:var(--pink);
+  cursor:pointer;
+}
+.form-checkbox label{
+  font-size:0.8rem;
+  color:var(--text-mid);
+  cursor:pointer;
+}
+.form-checkbox a{
+  color:var(--pink);
+  text-decoration:none;
+  font-weight:600;
+}
+
+.btn-submit{
+  width:100%;
+  background:linear-gradient(135deg,var(--pink),var(--pink-dark));
+  color:white;
+  border:none;
+  padding:18px;
+  border-radius:var(--radius-sm);
+  font-size:0.95rem;
+  font-weight:600;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all 0.3s;
+  font-family:'DM Sans',sans-serif;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.btn-submit::before{
+  content:'';
+  position:absolute;
+  top:-50%;
+  left:-50%;
+  width:200%;
+  height:200%;
+  background:linear-gradient(45deg,transparent,rgba(255,255,255,0.3),transparent);
+  transform:translateX(-100%);
+  transition:transform 0.6s;
+}
+.btn-submit:hover::before{
+  transform:translateX(100%);
+}
+.btn-submit:hover{
+  transform:translateY(-2px);
+  box-shadow:var(--shadow-lg);
+}
+.btn-arrow{
+  font-size:1.2rem;
+  transition:transform 0.3s;
+}
+.btn-submit:hover .btn-arrow{
+  transform:translateX(4px);
+}
+
+.form-footer{
+  text-align:center;
+  font-size:0.75rem;
+  color:var(--text-light);
+  margin-top:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.footer-icon{
+  font-size:1rem;
+}
+
+/* Right side */
+.form-right{
+  background:linear-gradient(135deg,var(--pink-light) 0%,var(--pink-soft) 100%);
+  padding:56px 40px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+.form-right::before{
+  content:'';
+  position:absolute;
+  top:-20%;
+  right:-20%;
+  width:300px;
+  height:300px;
+  background:radial-gradient(circle,rgba(255,255,255,0.3) 0%,transparent 70%);
+  animation:float 6s ease-in-out infinite;
+}
+
+.form-visual{
+  position:relative;
+}
+.visual-badge{
+  background:white;
+  border-radius:var(--radius-sm);
+  padding:20px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-bottom:32px;
+  box-shadow:0 4px 20px rgba(255,107,157,0.15);
+}
+.badge-icon{
+  width:56px;
+  height:56px;
+  background:linear-gradient(135deg,var(--pink),var(--pink-dark));
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.8rem;
+}
+.badge-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;
+  font-weight:700;
+  color:var(--pink);
+  line-height:1;
+}
+.badge-subtitle{
+  font-size:0.85rem;
+  color:var(--text-mid);
+  margin-top:4px;
+}
+
+.visual-features{
+  margin-bottom:32px;
+}
+.feature-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 0;
+  font-size:0.9rem;
+  color:var(--text);
+  font-weight:500;
+}
+.feature-check{
+  width:24px;
+  height:24px;
+  background:white;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:0.9rem;
+  color:var(--pink);
+  flex-shrink:0;
+}
+
+.visual-quote{
+  background:white;
+  border-radius:var(--radius-sm);
+  padding:20px;
+  box-shadow:0 4px 20px rgba(255,107,157,0.1);
+}
+.quote-text{
+  font-size:0.85rem;
+  line-height:1.6;
+  color:var(--text-mid);
+  font-style:italic;
+  margin-bottom:16px;
+}
+.quote-author{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.author-avatar{
+  width:40px;
+  height:40px;
+  background:var(--pink-light);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.3rem;
+}
+.author-name{
+  font-weight:600;
+  color:var(--text);
+  font-size:0.9rem;
+}
+.author-title{
+  font-size:0.75rem;
+  color:var(--text-light);
+}
+
+/* BENEFITS */
+.benefits{
+  padding:100px 0;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,3rem);
+  font-weight:700;
+  text-align:center;
+  color:var(--text);
+  margin-bottom:60px;
+}
+.benefits-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:repeat(3,minmax(180px,auto));
+  gap:20px;
+}
+.benefit-card{
+  background:white;
+  border:1.5px solid var(--border);
+  border-radius:var(--radius);
+  padding:32px 28px;
+  text-align:center;
+  transition:all 0.4s cubic-bezier(0.4,0,0.2,1);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+/* Bento Grid Spans */
+.benefit-card:nth-child(1){
+  grid-column:span 2;
+  grid-row:span 2;
+  padding:48px 40px;
+}
+.benefit-card:nth-child(1) .benefit-icon{
+  font-size:4.5rem;
+  margin-bottom:24px;
+}
+.benefit-card:nth-child(1) .benefit-title{
+  font-size:1.8rem;
+  margin-bottom:16px;
+}
+.benefit-card:nth-child(1) .benefit-desc{
+  font-size:1rem;
+}
+
+.benefit-card:nth-child(2){
+  grid-column:span 1;
+  grid-row:span 1;
+}
+.benefit-card:nth-child(3){
+  grid-column:span 1;
+  grid-row:span 1;
+}
+.benefit-card:nth-child(4){
+  grid-column:span 2;
+  grid-row:span 1;
+}
+.benefit-card:nth-child(5){
+  grid-column:span 2;
+  grid-row:span 1;
+}
+.benefit-card:nth-child(6){
+  grid-column:span 2;
+  grid-row:span 1;
+}
+.benefit-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;bottom:0;
+  background:linear-gradient(135deg,var(--pink-light) 0%,var(--pink-soft) 100%);
+  opacity:0;
+  transition:opacity 0.4s;
+}
+.benefit-card:hover{
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:var(--shadow-lg);
+  border-color:var(--pink);
+}
+.benefit-card:hover::before{
+  opacity:0.3;
+}
+.benefit-card:hover .benefit-icon{
+  transform:scale(1.2) rotate(10deg);
+}
+.benefit-icon{
+  font-size:3rem;
+  margin-bottom:20px;
+  display:block;
+  transition:all 0.4s cubic-bezier(0.4,0,0.2,1);
+  position:relative;
+}
+.benefit-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;
+  font-weight:600;
+  color:var(--text);
+  margin-bottom:12px;
+  position:relative;
+}
+.benefit-desc{
+  font-size:0.85rem;
+  line-height:1.6;
+  color:var(--text-mid);
+  position:relative;
+}
+
+.benefit-card:nth-child(1){animation:slideInLeft 0.6s 0.1s ease both;}
+.benefit-card:nth-child(2){animation:fadeUp 0.6s 0.2s ease both;}
+.benefit-card:nth-child(3){animation:slideInRight 0.6s 0.3s ease both;}
+.benefit-card:nth-child(4){animation:fadeUp 0.6s 0.4s ease both;}
+.benefit-card:nth-child(5){animation:slideInLeft 0.6s 0.5s ease both;}
+.benefit-card:nth-child(6){animation:slideInRight 0.6s 0.6s ease both;}
+
+/* STATS */
+.stats{
+  background:linear-gradient(135deg,var(--pink-light) 0%,var(--pink-pale) 100%);
+  border:2px solid var(--border);
+  border-radius:var(--radius);
+  padding:60px 40px;
+  text-align:center;
+  margin:60px 0;
+}
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:40px;
+  max-width:700px;
+  margin:0 auto;
+}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;
+  font-weight:700;
+  color:var(--pink);
+  line-height:1;
+  margin-bottom:8px;
+}
+.stat-label{
+  font-size:0.9rem;
+  color:var(--text-mid);
+  font-weight:500;
+}
+
+/* TESTIMONIAL */
+.testimonial{
+  background:white;
+  border:2px solid var(--border);
+  border-radius:var(--radius);
+  padding:48px;
+  max-width:700px;
+  margin:0 auto 100px;
+  position:relative;
+}
+.testimonial::before{
+  content:'"';
+  font-family:'Playfair Display',serif;
+  font-size:8rem;
+  color:var(--pink-soft);
+  position:absolute;
+  top:-20px;
+  left:30px;
+  line-height:1;
+  opacity:0.5;
+}
+.testimonial-text{
+  font-size:1.1rem;
+  line-height:1.8;
+  color:var(--text-mid);
+  font-style:italic;
+  margin-bottom:24px;
+  position:relative;
+}
+.testimonial-author{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+.testimonial-avatar{
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:var(--pink-light);
+  border:2px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.8rem;
+}
+.testimonial-name{
+  font-weight:600;
+  color:var(--text);
+  font-size:1rem;
+}
+.testimonial-title{
+  font-size:0.85rem;
+  color:var(--text-light);
+}
+
+/* FINAL CTA */
+.final-cta{
+  background:linear-gradient(135deg,var(--pink) 0%,var(--pink-dark) 100%);
+  border-radius:var(--radius);
+  padding:80px 60px;
+  text-align:center;
+  color:white;
+  position:relative;
+  overflow:hidden;
+}
+.final-cta::before{
+  content:'';
+  position:absolute;
+  top:-50%;
+  right:-20%;
+  width:600px;
+  height:600px;
+  background:radial-gradient(circle,rgba(255,255,255,0.15) 0%,transparent 70%);
+  pointer-events:none;
+}
+.final-cta h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,3.2rem);
+  font-weight:700;
+  margin-bottom:20px;
+  position:relative;
+}
+.final-cta p{
+  font-size:1.1rem;
+  margin-bottom:40px;
+  opacity:0.95;
+  position:relative;
+}
+.btn-final{
+  background:white;
+  color:var(--pink);
+  border:none;
+  padding:18px 48px;
+  border-radius:999px;
+  font-size:1rem;
+  font-weight:600;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all 0.3s;
+  font-family:'DM Sans',sans-serif;
+  display:inline-block;
+  text-decoration:none;
+  position:relative;
+}
+.btn-final:hover{
+  transform:translateY(-4px) scale(1.05);
+  box-shadow:0 12px 40px rgba(0,0,0,0.2);
+}
+
+/* FOOTER */
+footer{
+  padding:60px 0 40px;
+  text-align:center;
+  border-top:2px solid var(--border);
+  margin-top:100px;
+}
+.footer-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;
+  color:var(--pink);
+  margin-bottom:16px;
+}
+.footer-text{
+  font-size:0.9rem;
+  color:var(--text-light);
+  margin-bottom:24px;
+}
+.footer-socials{
+  display:flex;
+  justify-content:center;
+  gap:16px;
+  margin-bottom:32px;
+}
+.social-icon{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:1.5px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.2rem;
+  transition:all 0.3s;
+  cursor:pointer;
+}
+.social-icon:hover{
+  background:var(--pink);
+  border-color:var(--pink);
+  transform:translateY(-4px);
+}
+.footer-copy{
+  font-size:0.8rem;
+  color:var(--text-light);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+}
+@keyframes bounceIn{
+  0%{transform:scale(0);opacity:0;}
+  50%{transform:scale(1.1);opacity:1;}
+  100%{transform:scale(1);}
+}
+@keyframes slideInLeft{
+  from{transform:translateX(-30px);opacity:0;}
+  to{transform:translateX(0);opacity:1;}
+}
+@keyframes slideInRight{
+  from{transform:translateX(30px);opacity:0;}
+  to{transform:translateX(0);opacity:1;}
+}
+
+/* MOBILE */
+@media (max-width:768px){
+  .container{padding:0 20px;}
+  nav{padding:20px 0;}
+  .logo{font-size:1.5rem;}
+  .nav-cta{padding:8px 18px;font-size:0.8rem;}
+  
+  .hero{padding:60px 0 80px;}
+  h1{font-size:2.5rem;}
+  .subtitle{font-size:1rem;}
+  
+  .countdown-timer{gap:12px;}
+  .countdown-item{padding:10px 16px;min-width:70px;}
+  .countdown-num{font-size:1.5rem;}
+  
+  .form-card-new{
+    grid-template-columns:1fr;
+  }
+  .form-left{padding:40px 24px;}
+  .form-right{padding:40px 24px;}
+  
+  .benefits-grid{
+    grid-template-columns:1fr;
+    grid-template-rows:auto;
+    gap:20px;
+  }
+  .benefit-card:nth-child(1),
+  .benefit-card:nth-child(2),
+  .benefit-card:nth-child(3),
+  .benefit-card:nth-child(4),
+  .benefit-card:nth-child(5),
+  .benefit-card:nth-child(6){
+    grid-column:span 1;
+    grid-row:span 1;
+    padding:32px 24px;
+  }
+  .benefit-card:nth-child(1) .benefit-icon{
+    font-size:3rem;
+  }
+  .benefit-card:nth-child(1) .benefit-title{
+    font-size:1.3rem;
+  }
+  .benefit-card:nth-child(1) .benefit-desc{
+    font-size:0.85rem;
+  }
+  
+  .stats-grid{grid-template-columns:1fr;gap:32px;}
+  .stat-num{font-size:2.5rem;}
+  
+  .testimonial{padding:32px 24px;}
+  .testimonial::before{font-size:5rem;top:-10px;left:15px;}
+  
+  .final-cta{padding:60px 32px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Floating Decorations -->
+<div class="float-decor float-1">🌸</div>
+<div class="float-decor float-2">✨</div>
+<div class="float-decor float-3">💖</div>
+<div class="float-decor float-4">🌸</div>
+
+<nav class="container">
+  <div class="logo">LumiCase</div>
+  <button class="nav-cta" onclick="document.getElementById('mainForm').scrollIntoView({behavior:'smooth'})">
+    Nhận Ưu Đãi
+  </button>
+</nav>
+
+<section class="hero container">
+  <div class="countdown-banner">
+    <div class="countdown-label">⏰ Ưu đãi kết thúc trong:</div>
+    <div class="countdown-timer">
+      <div class="countdown-item">
+        <div class="countdown-num" id="hours">23</div>
+        <div class="countdown-unit">Giờ</div>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-item">
+        <div class="countdown-num" id="minutes">59</div>
+        <div class="countdown-unit">Phút</div>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-item">
+        <div class="countdown-num" id="seconds">59</div>
+        <div class="countdown-unit">Giây</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="eyebrow">Ưu đãi đặc biệt</div>
+  <h1>
+    Nhận Ngay <span class="highlight">Voucher 30%</span><br>
+    Cho Đơn Đầu Tiên
+  </h1>
+  <p class="subtitle">
+    Đăng ký email để nhận mã giảm giá, lookbook mới nhất và quyền truy cập sớm vào bộ sưu tập độc quyền. 
+    Hoàn toàn miễn phí!
+  </p>
+
+  <div class="form-wrapper" id="mainForm">
+    <div class="form-card-new">
+      <!-- Left side: Form -->
+      <div class="form-left">
+        <div class="form-header">
+          <div class="form-badge">🎁 Ưu đãi đặc biệt</div>
+          <h2 class="form-title">Nhận Voucher<br><span class="gradient-text">30% Ngay</span></h2>
+          <p class="form-subtitle">Điền thông tin để nhận mã giảm giá độc quyền</p>
+        </div>
+        
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <div class="input-wrapper">
+              <span class="input-icon">👤</span>
+              <input type="text" class="form-input" placeholder="Họ và Tên" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <div class="input-wrapper">
+              <span class="input-icon">✉️</span>
+              <input type="email" class="form-input" placeholder="Email của bạn" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <div class="input-wrapper">
+              <span class="input-icon">📱</span>
+              <input type="tel" class="form-input" placeholder="Số điện thoại" required>
+            </div>
+          </div>
+          
+          <div class="form-checkbox">
+            <input type="checkbox" id="agree" required>
+            <label for="agree">
+              Tôi đồng ý nhận tin <a href="#">Chính sách</a>
+            </label>
+          </div>
+          
+          <button type="submit" class="btn-submit">
+            <span>Nhận Voucher Ngay</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          
+          <div class="form-footer">
+            <span class="footer-icon">🔒</span>
+            <span>Bảo mật thông tin 100%</span>
+          </div>
+        </form>
+      </div>
+      
+      <!-- Right side: Visual benefits -->
+      <div class="form-right">
+        <div class="form-visual">
+          <div class="visual-badge">
+            <div class="badge-icon">✨</div>
+            <div class="badge-content">
+              <div class="badge-title">12,580+</div>
+              <div class="badge-subtitle">Đã nhận voucher</div>
+            </div>
+          </div>
+          
+          <div class="visual-features">
+            <div class="feature-item">
+              <span class="feature-check">✓</span>
+              <span>Giảm 30% đơn đầu</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-check">✓</span>
+              <span>Free ship toàn quốc</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-check">✓</span>
+              <span>Ưu tiên hỗ trợ 24/7</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-check">✓</span>
+              <span>Flash sale độc quyền</span>
+            </div>
+          </div>
+          
+          <div class="visual-quote">
+            <div class="quote-text">"Voucher này giúp mình tiết kiệm được 200K! Quá xứng đáng 🎉"</div>
+            <div class="quote-author">
+              <div class="author-avatar">💁‍♀️</div>
+              <div>
+                <div class="author-name">Thu Hà</div>
+                <div class="author-title">Khách VIP</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="benefits container">
+  <h2 class="section-title">Những Gì Bạn Nhận Được</h2>
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <span class="benefit-icon"></span>
+      <h3 class="benefit-title">Voucher 30%</h3>
+      <p class="benefit-desc">Giảm giá cho đơn hàng đầu tiên của bạn. Không giới hạn sản phẩm.</p>
+    </div>
+    
+    <div class="benefit-card">
+      <span class="benefit-icon"></span>
+      <h3 class="benefit-title">Lookbook Miễn Phí</h3>
+      <p class="benefit-desc">Truy cập sớm vào bộ sưu tập mới nhất trước khi ra mắt chính thức.</p>
+    </div>
+    
+    <div class="benefit-card">
+      <span class="benefit-icon"></span>
+      <h3 class="benefit-title">Tư Vấn 1-1</h3>
+      <p class="benefit-desc">Đội ngũ chuyên gia tư vấn thiết kế riêng cho phong cách của bạn.</p>
+    </div>
+    
+    <div class="benefit-card">
+      <span class="benefit-icon"></span>
+      <h3 class="benefit-title">Flash Sale Sớm</h3>
+      <p class="benefit-desc">Nhận thông báo flash sale trước 24h, không bỏ lỡ deal hot.</p>
+    </div>
+    
+    <div class="benefit-card">
+      <span class="benefit-icon"></span>
+      <h3 class="benefit-title">Ship Nhanh 2H</h3>
+      <p class="benefit-desc">Giao hàng trong 2 giờ nội thành HN/HCM. Miễn phí đơn từ 300K.</p>
+    </div>
+    
+    <div class="benefit-card">
+      <span class="benefit-icon"></span>
+      <h3 class="benefit-title">Đóng Gói Sang</h3>
+      <p class="benefit-desc">Hộp quà cao cấp, thiệp tay viết. Sẵn sàng làm quà tặng ngay.</p>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="stats">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num">12K+</div>
+        <div class="stat-label">Đã đăng ký</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Đánh giá</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Hài lòng</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="testimonial">
+    <p class="testimonial-text">
+      "Mình đăng ký nhận voucher 30% và thật sự không nghĩ sẽ tiết kiệm được nhiều đến vậy! 
+      Ốp đẹp, ship nhanh, và còn được tư vấn thiết kế riêng nữa. Highly recommend! 🌸"
+    </p>
+    <div class="testimonial-author">
+      <div class="testimonial-avatar">👩</div>
+      <div>
+        <div class="testimonial-name">Minh Anh Nguyễn</div>
+        <div class="testimonial-title">Khách hàng thân thiết · Hà Nội</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="final-cta">
+    <h2>Đừng Bỏ Lỡ Cơ Hội Này!</h2>
+    <p>Chỉ còn 48 giờ để nhận ưu đãi 30%. Đăng ký ngay hôm nay.</p>
+    <a href="#mainForm" class="btn-final">Đăng Ký Miễn Phí</a>
+  </div>
+</div>
+
+<footer class="container">
+  <div class="footer-logo">🌸 LumiCase</div>
+  <p class="footer-text">Thương hiệu ốp điện thoại cao cấp hàng đầu Việt Nam</p>
+  <div class="footer-socials">
+    <div class="social-icon">📘</div>
+    <div class="social-icon">📸</div>
+    <div class="social-icon">🎵</div>
+    <div class="social-icon">▶️</div>
+  </div>
+  <div class="footer-copy">© 2025 LumiCase. Made with 💖 in Vietnam</div>
+</footer>
+
+<script>
+// Countdown Timer
+function startCountdown() {
+  const endTime = new Date().getTime() + (48 * 60 * 60 * 1000);
+  
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = endTime - now;
+    
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    
+    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    
+    if (distance < 0) {
+      clearInterval(countdownInterval);
+      document.querySelector('.countdown-timer').innerHTML = '<div style="font-size:1.2rem;">Đã hết hạn</div>';
+    }
+  }
+  
+  updateCountdown();
+  const countdownInterval = setInterval(updateCountdown, 1000);
+}
+
+startCountdown();
+
+// Form submission
+function handleSubmit(e) {
+  e.preventDefault();
+  
+  const formCardNew = document.querySelector('.form-card-new');
+  
+  formCardNew.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:center;min-height:600px;padding:60px;text-align:center;">
+      <div>
+        <div style="font-size:5rem;margin-bottom:24px;animation:bounceIn 0.6s ease;">🎉</div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--text);margin-bottom:16px;">Chúc Mừng!</h2>
+        <p style="font-size:1.1rem;color:var(--text-mid);margin-bottom:32px;">Mã giảm giá 30% đã được gửi về email của bạn.<br>Kiểm tra hộp thư ngay nhé!</p>
+        <button class="btn-submit" onclick="location.reload()" style="max-width:300px;margin:0 auto;">Đóng</button>
+      </div>
+    </div>
+  `;
+  
+  console.log('Lead captured successfully');
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if(target) {
+      target.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+  });
+});
+
+// Input focus animations
+document.querySelectorAll('.input-wrapper').forEach(wrapper => {
+  const input = wrapper.querySelector('.form-input');
+  if(input) {
+    input.addEventListener('focus', function() {
+      wrapper.style.transform = 'scale(1.01)';
+    });
+    input.addEventListener('blur', function() {
+      wrapper.style.transform = 'scale(1)';
+    });
+  }
+});
+</script>
+
+</body>
+</html>
