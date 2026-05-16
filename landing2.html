@@ -694,6 +694,279 @@ h1 .highlight::after{
 .benefit-card:nth-child(5){animation:slideInLeft 0.6s 0.5s ease both;}
 .benefit-card:nth-child(6){animation:slideInRight 0.6s 0.6s ease both;}
 
+/* PRODUCTS SHOWCASE */
+.products-section{
+  padding:100px 0 80px;
+}
+.products-header{
+  text-align:center;
+  margin-bottom:48px;
+}
+.products-eyebrow{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--pink-light),var(--pink-soft));
+  color:var(--pink-dark);
+  padding:8px 20px;
+  border-radius:999px;
+  font-size:0.75rem;
+  font-weight:600;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:16px;
+}
+.products-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,2.8rem);
+  font-weight:700;
+  color:var(--text);
+  margin-bottom:12px;
+}
+.products-subtitle{
+  font-size:1rem;
+  color:var(--text-mid);
+}
+
+.products-grid{
+  position:relative;
+  overflow:hidden;
+  max-width:900px;
+  margin:0 auto;
+}
+
+.products-carousel{
+  display:flex;
+  transition:transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+
+.products-slide{
+  min-width:100%;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:32px;
+  padding:0 4px;
+}
+
+/* Carousel Controls */
+.carousel-controls{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:40px;
+}
+.carousel-btn{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  border:2px solid var(--border);
+  background:white;
+  color:var(--pink);
+  font-size:1.3rem;
+  cursor:pointer;
+  transition:all 0.3s;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.carousel-btn:hover{
+  background:var(--pink);
+  color:white;
+  border-color:var(--pink);
+  transform:scale(1.1);
+}
+.carousel-btn:disabled{
+  opacity:0.3;
+  cursor:not-allowed;
+}
+
+.carousel-dots{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin-top:24px;
+}
+.carousel-dot{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--border);
+  cursor:pointer;
+  transition:all 0.3s;
+}
+.carousel-dot.active{
+  background:var(--pink);
+  width:32px;
+  border-radius:6px;
+}
+.carousel-dot:hover{
+  background:var(--pink-soft);
+}
+
+.carousel-progress{
+  position:relative;
+  width:100%;
+  height:4px;
+  background:var(--border);
+  border-radius:2px;
+  margin-top:16px;
+  overflow:hidden;
+}
+.carousel-progress-bar{
+  height:100%;
+  background:linear-gradient(90deg,var(--pink),var(--pink-dark));
+  width:0%;
+  transition:width 0.1s linear;
+  border-radius:2px;
+}
+
+.product-card{
+  background:white;
+  border:2px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  transition:all 0.4s cubic-bezier(0.4,0,0.2,1);
+  position:relative;
+}
+.product-card:hover{
+  transform:translateY(-8px);
+  box-shadow:var(--shadow-lg);
+  border-color:var(--pink);
+}
+
+.product-image{
+  position:relative;
+  height:320px;
+  background:linear-gradient(135deg,var(--pink-pale) 0%,var(--pink-light) 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  padding:20px;
+}
+.product-image img{
+  max-width:100%;
+  max-height:100%;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  position:relative;
+  z-index:1;
+  filter:drop-shadow(0 8px 16px rgba(0,0,0,0.1));
+}
+.product-image::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(255,107,157,0.15) 0%, transparent 60%),
+    radial-gradient(circle at 70% 60%, rgba(255,183,197,0.2) 0%, transparent 50%);
+}
+.product-placeholder{
+  font-size:8rem;
+  position:relative;
+  z-index:1;
+  opacity:0.4;
+  transition:all 0.4s;
+}
+.product-card:hover .product-placeholder{
+  transform:scale(1.1) rotate(-5deg);
+  opacity:0.6;
+}
+
+.product-badge{
+  position:absolute;
+  top:16px;
+  right:16px;
+  background:var(--pink);
+  color:white;
+  padding:8px 16px;
+  border-radius:999px;
+  font-size:0.8rem;
+  font-weight:700;
+  letter-spacing:0.5px;
+  box-shadow:0 4px 12px rgba(255,107,157,0.3);
+  z-index:2;
+}
+
+.product-content{
+  padding:28px;
+}
+.product-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;
+  font-weight:700;
+  color:var(--text);
+  margin-bottom:12px;
+}
+.product-desc{
+  font-size:0.85rem;
+  color:var(--text-mid);
+  line-height:1.6;
+  margin-bottom:20px;
+}
+
+.product-pricing{
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  margin-bottom:20px;
+}
+.product-price-new{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;
+  font-weight:700;
+  color:var(--pink);
+}
+.product-price-old{
+  font-size:1.1rem;
+  color:var(--text-light);
+  text-decoration:line-through;
+}
+.product-save{
+  font-size:0.8rem;
+  color:var(--pink-dark);
+  font-weight:600;
+  background:var(--pink-light);
+  padding:4px 10px;
+  border-radius:999px;
+  margin-left:auto;
+}
+
+.product-btn{
+  width:100%;
+  background:linear-gradient(135deg,var(--pink),var(--pink-dark));
+  color:white;
+  border:none;
+  padding:16px;
+  border-radius:var(--radius-sm);
+  font-size:0.95rem;
+  font-weight:600;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all 0.3s;
+  font-family:'DM Sans',sans-serif;
+  position:relative;
+  overflow:hidden;
+}
+.product-btn::before{
+  content:'';
+  position:absolute;
+  top:-50%;
+  left:-50%;
+  width:200%;
+  height:200%;
+  background:linear-gradient(45deg,transparent,rgba(255,255,255,0.3),transparent);
+  transform:translateX(-100%);
+  transition:transform 0.6s;
+}
+.product-btn:hover::before{
+  transform:translateX(100%);
+}
+.product-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(255,107,157,0.3);
+}
+
 /* STATS */
 .stats{
   background:linear-gradient(135deg,var(--pink-light) 0%,var(--pink-pale) 100%);
@@ -924,6 +1197,20 @@ footer{
   .form-left{padding:40px 24px;}
   .form-right{padding:40px 24px;}
   
+  .products-section{padding:60px 0 40px;}
+  .products-slide{
+    grid-template-columns:1fr;
+    gap:24px;
+  }
+  .product-image{height:280px;}
+  .product-placeholder{font-size:6rem;}
+  .product-content{padding:24px;}
+  .carousel-btn{
+    width:40px;
+    height:40px;
+    font-size:1.1rem;
+  }
+  
   .benefits-grid{
     grid-template-columns:1fr;
     grid-template-rows:auto;
@@ -1102,6 +1389,141 @@ footer{
   </div>
 </section>
 
+<section class="products-section container">
+  <div class="products-header">
+    <div class="products-eyebrow">🌟 Sản Phẩm Hot</div>
+    <h2 class="products-title">Dùng Voucher 30% Cho Những Ốp Này</h2>
+    <p class="products-subtitle">Giới hạn số lượng - Nhanh tay đặt hàng ngay!</p>
+  </div>
+
+  <div class="products-grid">
+    <div class="products-carousel" id="productsCarousel">
+      <!-- Slide 1 -->
+      <div class="products-slide">
+        <div class="product-card">
+          <div class="product-image">
+            <div class="product-badge">-30%</div>
+            <!-- THAY DÒNG DƯỚI BẰNG ẢNH CỦA BẠN -->
+            <img src="anh_02_no_bg.png" alt="Ốp Trong Suốt Premium">
+          </div>
+          <div class="product-content">
+            <h3 class="product-name">Ốp Trong Suốt Premium</h3>
+            <p class="product-desc">Thiết kế độc quyền với độ trong suốt tinh tế. Chất liệu silicon mềm, chống sốc tốt.</p>
+            <div class="product-pricing">
+              <div class="product-price-new">350.000₫</div>
+              <div class="product-price-old">500.000₫</div>
+              <div class="product-save">Tiết kiệm 150K</div>
+            </div>
+            <button class="product-btn" onclick="alert('Bạn cần đăng ký form để nhận voucher trước!')">Mua Ngay</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">
+            <div class="product-badge">-30%</div>
+            <!-- THAY ẢNH 2 -->
+            <img src="anh_04_no_bg.png" alt="Ốp Glitter Luxury">
+          </div>
+          <div class="product-content">
+            <h3 class="product-name">Ốp Glitter Luxury</h3>
+            <p class="product-desc">Lấp lánh kim tuyến cao cấp, bảo vệ camera tối ưu. Chống va đập 4 góc hiệu quả.</p>
+            <div class="product-pricing">
+              <div class="product-price-new">280.000₫</div>
+              <div class="product-price-old">400.000₫</div>
+              <div class="product-save">Tiết kiệm 120K</div>
+            </div>
+            <button class="product-btn" onclick="alert('Bạn cần đăng ký form để nhận voucher trước!')">Mua Ngay</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="products-slide">
+        <div class="product-card">
+          <div class="product-image">
+            <div class="product-badge">-30%</div>
+            <!-- THAY ẢNH 3 -->
+            <img src="anh_12_no_bg.png" alt="Ốp Diamond Clear">
+          </div>
+          <div class="product-content">
+            <h3 class="product-name">Ốp Diamond Clear</h3>
+            <p class="product-desc">Da PU cao cấp, sang trọng và lịch lãm. Chống bám vân tay, dễ lau chùi..</p>
+            <div class="product-pricing">
+              <div class="product-price-new">245.000₫</div>
+              <div class="product-price-old">350.000₫</div>
+              <div class="product-save">Tiết kiệm 105K</div>
+            </div>
+            <button class="product-btn" onclick="alert('Bạn cần đăng ký form để nhận voucher trước!')">Mua Ngay</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">
+            <div class="product-badge">-30%</div>
+            <!-- THAY ẢNH 4 -->
+            <img src="anhmanhinh12-removebg.png" alt="Ốp Moonlight Pastel">
+          </div>
+          <div class="product-content">
+            <h3 class="product-name">Ốp Moonlight Pastel</h3>
+            <p class="product-desc">Màu pastel nhẹ nhàng, xu hướng 2025. Vừa vặn hoàn hảo, bấm phím nhạy.</p>
+            <div class="product-pricing">
+              <div class="product-price-new">315.000₫</div>
+              <div class="product-price-old">450.000₫</div>
+              <div class="product-save">Tiết kiệm 135K</div>
+            </div>
+            <button class="product-btn" onclick="alert('Bạn cần đăng ký form để nhận voucher trước!')">Mua Ngay</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="products-slide">
+        <div class="product-card">
+          <div class="product-image">
+            <div class="product-badge">-30%</div>
+            <!-- THAY ẢNH 5 -->
+            <img src="anh_05_no_bg.png" alt="Ốp Leather Elite">
+          </div>
+          <div class="product-content">
+            <h3 class="product-name">Ốp Leather Elite</h3>
+            <p class="product-desc">Chất liệu cao cấp, sang trọng và lịch lãm. Chống bám vân tay, dễ lau chùi.</p>
+            <div class="product-pricing">
+              <div class="product-price-new">420.000₫</div>
+              <div class="product-price-old">600.000₫</div>
+              <div class="product-save">Tiết kiệm 180K</div>
+            </div>
+            <button class="product-btn" onclick="alert('Bạn cần đăng ký form để nhận voucher trước!')">Mua Ngay</button>
+          </div>
+        </div>
+
+        <div class="product-card" style="opacity:0.3;pointer-events:none;">
+          <div class="product-image">
+            <div class="product-placeholder">🎨</div>
+          </div>
+          <div class="product-content">
+            <h3 class="product-name">Thêm sản phẩm mới</h3>
+            <p class="product-desc">Nhiều mẫu mã đẹp đang chờ bạn khám phá...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="carousel-controls">
+      <button class="carousel-btn" id="prevBtn" onclick="moveCarousel(-1)">‹</button>
+      <button class="carousel-btn" id="nextBtn" onclick="moveCarousel(1)">›</button>
+    </div>
+
+    <!-- Dots -->
+    <div class="carousel-dots" id="carouselDots"></div>
+
+    <!-- Progress Bar -->
+    <div class="carousel-progress">
+      <div class="carousel-progress-bar" id="progressBar"></div>
+    </div>
+  </div>
+</section>
+
 <section class="benefits container">
   <h2 class="section-title">Những Gì Bạn Nhận Được</h2>
   <div class="benefits-grid">
@@ -1268,6 +1690,112 @@ document.querySelectorAll('.input-wrapper').forEach(wrapper => {
     });
   }
 });
+
+// Products Carousel
+let currentSlide = 0;
+let autoSlideInterval;
+let progressInterval;
+const SLIDE_DURATION = 5000; // 5 seconds per slide
+const PROGRESS_INTERVAL = 50; // Update progress every 50ms
+
+const carousel = document.getElementById('productsCarousel');
+const slides = carousel.querySelectorAll('.products-slide');
+const totalSlides = slides.length;
+const dotsContainer = document.getElementById('carouselDots');
+const progressBar = document.getElementById('progressBar');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+// Create dots
+slides.forEach((_, index) => {
+  const dot = document.createElement('div');
+  dot.className = 'carousel-dot';
+  if (index === 0) dot.classList.add('active');
+  dot.addEventListener('click', () => goToSlide(index));
+  dotsContainer.appendChild(dot);
+});
+
+const dots = dotsContainer.querySelectorAll('.carousel-dot');
+
+function updateCarousel() {
+  carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+  
+  // Update dots
+  dots.forEach((dot, index) => {
+    dot.classList.toggle('active', index === currentSlide);
+  });
+  
+  // Update buttons
+  prevBtn.disabled = currentSlide === 0;
+  nextBtn.disabled = currentSlide === totalSlides - 1;
+}
+
+function goToSlide(index) {
+  if (index < 0 || index >= totalSlides) return;
+  currentSlide = index;
+  updateCarousel();
+  resetAutoSlide();
+}
+
+function moveCarousel(direction) {
+  const newSlide = currentSlide + direction;
+  if (newSlide >= 0 && newSlide < totalSlides) {
+    goToSlide(newSlide);
+  }
+}
+
+function nextSlide() {
+  if (currentSlide < totalSlides - 1) {
+    goToSlide(currentSlide + 1);
+  } else {
+    goToSlide(0); // Loop back to first slide
+  }
+}
+
+function startAutoSlide() {
+  autoSlideInterval = setInterval(nextSlide, SLIDE_DURATION);
+  startProgress();
+}
+
+function stopAutoSlide() {
+  clearInterval(autoSlideInterval);
+  stopProgress();
+}
+
+function resetAutoSlide() {
+  stopAutoSlide();
+  startAutoSlide();
+}
+
+// Progress bar
+let progressValue = 0;
+function startProgress() {
+  progressValue = 0;
+  progressBar.style.width = '0%';
+  
+  progressInterval = setInterval(() => {
+    progressValue += (PROGRESS_INTERVAL / SLIDE_DURATION) * 100;
+    progressBar.style.width = `${Math.min(progressValue, 100)}%`;
+    
+    if (progressValue >= 100) {
+      progressValue = 0;
+    }
+  }, PROGRESS_INTERVAL);
+}
+
+function stopProgress() {
+  clearInterval(progressInterval);
+  progressBar.style.width = '0%';
+}
+
+// Pause on hover
+const productsSection = document.querySelector('.products-section');
+productsSection.addEventListener('mouseenter', stopAutoSlide);
+productsSection.addEventListener('mouseleave', startAutoSlide);
+
+// Start carousel
+startAutoSlide();
+updateCarousel();
 </script>
 
 </body>
